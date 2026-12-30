@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muracciolei.github.io/GraphCore-Interactive-3D-Optical-Processor-Emulator/sitemap.xml
