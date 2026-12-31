@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/GraphCore-Interactive-3D-Optical-Processor-Emulator/sw.js', { scope: '/GraphCore-Interactive-3D-Optical-Processor-Emulator/' })})}
