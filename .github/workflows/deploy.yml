@@ -1,0 +1,46 @@
+name: Deploy GraphCore to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos mínimos que necesita el GITHUB_TOKEN automático para publicar en Pages.
+# No hace falta ningún PAT/secreto manual para este workflow.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita que dos deploys se pisen; las ejecuciones en curso no se cancelan.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & deploy static site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      # Sitio estático sin build: se publica el contenido de ./public.
+      # Si el día de mañana usás Vite/Three.js:
+      #   1) agregá un paso de build (setup-node + npm ci + npm run build),
+      #   2) cambiá la ruta de este paso a ./dist.
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
