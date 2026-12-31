@@ -4,7 +4,10 @@ Repositorio del emulador interactivo 3D de un procesador óptico GraphCore.
 
 ## Estado actual
 
-Sitio de verificación mínimo publicado con **GitHub Pages + GitHub Actions**.
+Sitio de verificación mínimo publicado y **operativo** con **GitHub Pages + GitHub Actions**:
+
+🔗 **<https://muracciolei.github.io/GraphCore-Interactive-3D-Optical-Processor-Emulator/>**
+
 El contenido estático de prueba vive en [`public/`](./public).
 
 - Repositorio: <https://github.com/muracciolei/GraphCore-Interactive-3D-Optical-Processor-Emulator>
